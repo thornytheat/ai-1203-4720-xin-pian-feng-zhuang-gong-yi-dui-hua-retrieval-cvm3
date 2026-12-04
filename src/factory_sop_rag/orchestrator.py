@@ -22,6 +22,12 @@ from factory_sop_rag.fab_qa_audit_store import (
     AuditExportReceipt,
     FabQaAuditStoreService,
 )
+from factory_sop_rag.handover_scorecard import (
+    CorrectionApplyResult,
+    CorrectionWithdrawResult,
+    HandoverReport,
+    HandoverScorecardService,
+)
 from factory_sop_rag.shift_dialog_rewriter import (
     DialogTurn,
     ShiftDialogRewriterService,
@@ -31,7 +37,7 @@ from factory_sop_rag.step_citation_composer import StepCitationComposerService
 
 
 class FactorySopRagOrchestrator:
-    """End-to-end coordinator wiring M1..M7 for chip packaging SOP dialog RAG."""
+    """End-to-end coordinator wiring M1..M8 for chip packaging SOP dialog RAG."""
 
     def __init__(self, settings: RuntimeSettings | None = None) -> None:
         self.settings = settings or load_runtime_settings()
@@ -70,6 +76,10 @@ class FactorySopRagOrchestrator:
             domain_keywords=cal_cfg.domain_keywords,
         )
         self.audit_store = FabQaAuditStoreService(db_path=self.settings.audit_db_path)
+        self.scorecard_service = HandoverScorecardService(
+            db_path=self.settings.scorecard_db_path,
+            min_calibrated_confidence=cal_cfg.min_calibrated_confidence,
+        )
         self._policy_override: dict[str, Any] = {}
 
     def bootstrap_sample_workspace(self, sample_dir: str | Path | None = None) -> dict[str, Any]:
@@ -223,18 +233,53 @@ class FactorySopRagOrchestrator:
             "answer": composed.to_dict(),
         }
 
+    def publish_handover_report(self, publish_key: str, session_id: str) -> HandoverReport:
+        """幂等发布交班可采用的检索评测成绩报告（重试不新增报告）。"""
+        records = self.audit_store.list_records(session_id=session_id)
+        return self.scorecard_service.publish_report(
+            publish_key=publish_key,
+            session_id=session_id,
+            audit_records=records,
+        )
+
+    def submit_handover_correction(
+        self,
+        audit_id: str,
+        overturned_verdict: str,
+        reason: str,
+        reviewer_id: str,
+        correction_id: str | None = None,
+    ) -> CorrectionApplyResult:
+        """登记迟到复核更正，由服务裁定哪些报告暂停采用。"""
+        return self.scorecard_service.submit_correction(
+            audit_id=audit_id,
+            overturned_verdict=overturned_verdict,
+            reason=reason,
+            reviewer_id=reviewer_id,
+            correction_id=correction_id,
+        )
+
+    def withdraw_handover_correction(self, correction_id: str) -> CorrectionWithdrawResult:
+        """撤回复核更正，曾暂停的报告按剩余生效更正重新裁定。"""
+        return self.scorecard_service.withdraw_correction(correction_id)
+
     def export_audit_snapshot(
         self,
         output_path: str | Path,
         session_id: str | None = None,
     ) -> AuditExportReceipt:
+        handover_section = self.scorecard_service.build_handover_export(
+            session_id=session_id
+        )
         return self.audit_store.export_atomic_json(
             output_path=output_path,
             session_id=session_id,
+            extra_sections={"handover_scores": handover_section},
         )
 
     def health_summary(self) -> dict[str, Any]:
         snapshot = self.ledger_service.snapshot()
+        handover_reports = self.scorecard_service.list_reports()
         return {
             "status": "ok",
             "service": "factory_sop_rag",
@@ -245,4 +290,8 @@ class FactorySopRagOrchestrator:
             "active_ecns": len(snapshot.active_ecn_ids),
             "active_docs": len(snapshot.active_doc_refs),
             "audit_records": len(self.audit_store.list_records()),
+            "handover_reports": len(handover_reports),
+            "handover_reports_suspended": sum(
+                1 for item in handover_reports if item.status == "SUSPENDED"
+            ),
         }

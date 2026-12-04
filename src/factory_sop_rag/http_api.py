@@ -27,7 +27,12 @@ ROUTE_CATALOG: list[dict[str, str]] = [
     {"method": "POST", "path": "/api/v1/query", "summary": "执行多轮封装工艺对话检索与 ECN 失效重检"},
     {"method": "GET", "path": "/api/v1/invalidation/check", "summary": "按 session_id 检查历史会话引用是否受 ECN 失效"},
     {"method": "GET", "path": "/api/v1/audit/records", "summary": "查询已落盘的 SQLite WAL 问答审计记录"},
-    {"method": "POST", "path": "/api/v1/audit/export", "summary": "原子导出问答审计台账 JSON 快照"},
+    {"method": "POST", "path": "/api/v1/audit/export", "summary": "原子导出问答审计台账 JSON 快照（附交班可采用成绩区段）"},
+    {"method": "POST", "path": "/api/v1/handover/publish", "summary": "幂等发布交班可采用检索评测成绩报告（重试不新增报告）"},
+    {"method": "POST", "path": "/api/v1/handover/reviews", "summary": "登记迟到复核更正并由服务裁定暂停采用的报告"},
+    {"method": "POST", "path": "/api/v1/handover/reviews/withdraw", "summary": "撤回复核更正并按剩余生效更正重新裁定曾暂停报告"},
+    {"method": "GET", "path": "/api/v1/handover/reports", "summary": "查询交班成绩报告与判分依据（含已暂停报告）"},
+    {"method": "GET", "path": "/api/v1/handover/report", "summary": "按 report_id 查询单份交班成绩报告原文与判分依据"},
 ]
 
 
@@ -117,6 +122,32 @@ class FactorySopRagRequestHandler(BaseHTTPRequestHandler):
                         "records": [item.to_dict() for item in records],
                     },
                 )
+            elif path == "/api/v1/handover/reports":
+                session_id = (query.get("session_id") or [None])[0]
+                reports = orch.scorecard_service.list_reports(session_id=session_id)
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "count": len(reports),
+                        "reports": [item.to_dict() for item in reports],
+                    },
+                )
+            elif path == "/api/v1/handover/report":
+                report_id = (query.get("report_id") or [""])[0].strip()
+                if not report_id:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": "missing_parameter", "detail": "report_id is required"},
+                    )
+                    return
+                report = orch.scorecard_service.get_report(report_id)
+                if report is None:
+                    self._send_json(
+                        HTTPStatus.NOT_FOUND,
+                        {"error": "not_found", "detail": f"report not found: {report_id}"},
+                    )
+                    return
+                self._send_json(HTTPStatus.OK, report.to_dict())
             else:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
@@ -161,6 +192,26 @@ class FactorySopRagRequestHandler(BaseHTTPRequestHandler):
                     session_id=payload.get("session_id"),
                 )
                 self._send_json(HTTPStatus.OK, receipt.to_dict())
+            elif path == "/api/v1/handover/publish":
+                report = orch.publish_handover_report(
+                    publish_key=str(payload["publish_key"]),
+                    session_id=str(payload["session_id"]),
+                )
+                self._send_json(HTTPStatus.OK, report.to_dict())
+            elif path == "/api/v1/handover/reviews":
+                result = orch.submit_handover_correction(
+                    audit_id=str(payload["audit_id"]),
+                    overturned_verdict=str(payload["overturned_verdict"]),
+                    reason=str(payload.get("reason", "")),
+                    reviewer_id=str(payload.get("reviewer_id", "REVIEWER")),
+                    correction_id=payload.get("correction_id"),
+                )
+                self._send_json(HTTPStatus.OK, result.to_dict())
+            elif path == "/api/v1/handover/reviews/withdraw":
+                result = orch.withdraw_handover_correction(
+                    correction_id=str(payload["correction_id"]),
+                )
+                self._send_json(HTTPStatus.OK, result.to_dict())
             else:
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "path": path})
         except (DependencyCycleError, PipelineCycleError) as err:

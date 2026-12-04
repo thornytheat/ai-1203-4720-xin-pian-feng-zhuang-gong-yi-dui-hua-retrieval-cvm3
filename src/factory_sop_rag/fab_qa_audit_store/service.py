@@ -7,7 +7,7 @@ import sqlite3
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 from factory_sop_rag.ecn_invalidation_gate.contracts import (
     CacheLookupResult,
@@ -238,6 +238,7 @@ class FabQaAuditStoreService:
         self,
         output_path: str | Path,
         session_id: str | None = None,
+        extra_sections: Mapping[str, Any] | None = None,
     ) -> AuditExportReceipt:
         target = Path(output_path)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -249,6 +250,9 @@ class FabQaAuditStoreService:
             "record_count": len(records),
             "records": [item.to_dict() for item in records],
         }
+        if extra_sections:
+            for section_key, section_value in extra_sections.items():
+                payload[str(section_key)] = section_value
         serialized = json.dumps(payload, ensure_ascii=False, indent=2)
         digest = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
         tmp_path = target.with_name(f".{target.name}.{uuid.uuid4().hex[:8]}.tmp")

@@ -2,8 +2,8 @@
 
 - **所属方向**：`AI/ML - 搜索与推荐`
 - **业务主题**：芯片封装工艺对话检索（封测车间工艺值班工程师）
-- **核心机制**：交接班多轮异常排查会话指代改写 + 前置产线保密权限与现行版本过滤 + 多路异构融合/IPS 位置纠偏 + ECN 生效即刻作废旧会话引用与多阶段缓存自动失效 + 温度缩放 OOD/越权拒识 + SQLite WAL 审计落盘。
-- **运行约束**：Python 3.11 纯标准库零第三方依赖，7 个物理隔离业务子包呈严格无环 DAG 依赖。
+- **核心机制**：交接班多轮异常排查会话指代改写 + 前置产线保密权限与现行版本过滤 + 多路异构融合/IPS 位置纠偏 + ECN 生效即刻作废旧会话引用与多阶段缓存自动失效 + 温度缩放 OOD/越权拒识 + SQLite WAL 审计落盘 + 交班检索评测成绩幂等发布与迟到复核更正裁定。
+- **运行约束**：Python 3.11 纯标准库零第三方依赖，8 个物理隔离业务子包呈严格无环 DAG 依赖。
 
 ## 功能模块
 
@@ -16,6 +16,7 @@
 | M5 | `ecn_invalidation_gate` | ECN 生效时即时检测并作废旧会话引用触发重检、多阶段检索缓存 DAG 环校验与复合版本键自动失效 | `src/factory_sop_rag/ecn_invalidation_gate/contracts.py`, `src/factory_sop_rag/ecn_invalidation_gate/service.py` | `tests/test_ecn_invalidation_gate.py` |
 | M6 | `step_citation_composer` | 按准备检查/参数核定/异常处置/复测放行合成带现行 ECN 条款锚点的分步回答、温度缩放 ECE 校准与 OOD/越权拒识 | `src/factory_sop_rag/step_citation_composer/contracts.py`, `src/factory_sop_rag/step_citation_composer/service.py` | `tests/test_step_citation_composer.py` |
 | M7 | `fab_qa_audit_store` | 绑定产线权限版本与现行 ECN 世代的 SQLite WAL 问答审计台账、乐观锁复核备注修订与原子 JSON 快照导出 | `src/factory_sop_rag/fab_qa_audit_store/contracts.py`, `src/factory_sop_rag/fab_qa_audit_store/service.py` | `tests/test_fab_qa_audit_store.py` |
+| M8 | `handover_scorecard` | 交班检索评测成绩按 `publish_key` 幂等发布（重试不新增报告、不重算判定）、迟到复核更正推翻已计分判定后由服务裁定暂停采用的报告、更正撤回后按剩余生效更正重新裁定、原报告与判分依据持久可查 | `src/factory_sop_rag/handover_scorecard/contracts.py`, `src/factory_sop_rag/handover_scorecard/service.py` | `tests/test_handover_scorecard.py` |
 
 ## 依赖拓扑（严格 DAG）
 
@@ -24,6 +25,7 @@
 - 失效门禁层：`ecn_invalidation_gate`（M5）仅依赖 M2/M4 公开契约
 - 合成校准层：`step_citation_composer`（M6）仅依赖 M3/M4/M5 公开契约
 - 审计层：`fab_qa_audit_store`（M7）仅依赖 M1/M2/M5/M6 公开契约
+- 交班成绩层：`handover_scorecard`（M8）仅依赖 M7 公开契约
 - 顶层编排与接口：`orchestrator.py`、`http_api.py`、`cli.py` 经子包公开门面串联全链路
 
 ## 工程陷阱与验证映射

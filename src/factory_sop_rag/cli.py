@@ -49,9 +49,40 @@ def build_parser() -> argparse.ArgumentParser:
     ecn_cmd.add_argument("--sample-dir", default=None)
     ecn_cmd.add_argument("--session-id", default="SHIFT-20261203-A")
 
-    export_cmd = subparsers.add_parser("export-audit", help="原子导出问答审计台账 JSON")
+    export_cmd = subparsers.add_parser("export-audit", help="原子导出问答审计台账 JSON（附交班可采用成绩区段）")
     export_cmd.add_argument("--output", required=True)
     export_cmd.add_argument("--session-id", default=None)
+
+    publish_cmd = subparsers.add_parser(
+        "publish-handover",
+        help="幂等发布交班可采用检索评测成绩报告（同一 publish-key 重试不新增报告）",
+    )
+    publish_cmd.add_argument("--session-id", required=True)
+    publish_cmd.add_argument("--publish-key", required=True)
+
+    correction_cmd = subparsers.add_parser(
+        "submit-correction",
+        help="登记迟到复核更正，由服务裁定哪些交班报告暂停采用",
+    )
+    correction_cmd.add_argument("--audit-id", required=True)
+    correction_cmd.add_argument(
+        "--overturned-verdict", default="CREDITED", choices=["CREDITED", "NO_CREDIT"]
+    )
+    correction_cmd.add_argument("--reason", default="")
+    correction_cmd.add_argument("--reviewer-id", default="CLI-REVIEWER")
+    correction_cmd.add_argument("--correction-id", default=None)
+
+    withdraw_cmd = subparsers.add_parser(
+        "withdraw-correction",
+        help="撤回复核更正，曾暂停报告按剩余生效更正重新裁定",
+    )
+    withdraw_cmd.add_argument("--correction-id", required=True)
+
+    handover_cmd = subparsers.add_parser(
+        "list-handover-reports",
+        help="查询交班成绩报告与判分依据（含已暂停报告）",
+    )
+    handover_cmd.add_argument("--session-id", default=None)
 
     serve_cmd = subparsers.add_parser("serve", help="启动纯标准库 HTTP API 服务")
     serve_cmd.add_argument("--host", default="0.0.0.0")
@@ -153,6 +184,35 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "export-audit":
         receipt = orch.export_audit_snapshot(args.output, session_id=args.session_id)
         _print_json(receipt.to_dict())
+        return 0
+
+    if args.command == "publish-handover":
+        report = orch.publish_handover_report(
+            publish_key=args.publish_key,
+            session_id=args.session_id,
+        )
+        _print_json(report.to_dict())
+        return 0
+
+    if args.command == "submit-correction":
+        result = orch.submit_handover_correction(
+            audit_id=args.audit_id,
+            overturned_verdict=args.overturned_verdict,
+            reason=args.reason,
+            reviewer_id=args.reviewer_id,
+            correction_id=args.correction_id,
+        )
+        _print_json(result.to_dict())
+        return 0
+
+    if args.command == "withdraw-correction":
+        result = orch.withdraw_handover_correction(args.correction_id)
+        _print_json(result.to_dict())
+        return 0
+
+    if args.command == "list-handover-reports":
+        reports = orch.scorecard_service.list_reports(session_id=args.session_id)
+        _print_json({"count": len(reports), "reports": [item.to_dict() for item in reports]})
         return 0
 
     if args.command == "serve":

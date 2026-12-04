@@ -151,6 +151,28 @@ class TestFabQaAuditStore(unittest.TestCase):
         tmp_files = list(out_path.parent.glob("*.tmp"))
         self.assertEqual(tmp_files, [])
 
+    def test_export_atomic_json_merges_extra_sections(self) -> None:
+        self.store.record_turn(
+            session_id="SHIFT-05",
+            clearance=self.clearance,
+            ecn_epoch_digest="ecn-epoch-1",
+            cache_lookup=self.cache_lookup,
+            original_utterance="查参数",
+            rewritten_query="查参数",
+            answer=self.answer,
+        )
+        out_path = Path(self.temp_dir.name) / "exports" / "audit_extra.json"
+        receipt = self.store.export_atomic_json(
+            out_path,
+            session_id="SHIFT-05",
+            extra_sections={"handover_scores": {"adoptable_report_count": 1}},
+        )
+        self.assertEqual(receipt.record_count, 1)
+        parsed = json.loads(out_path.read_text(encoding="utf-8"))
+        self.assertEqual(parsed["handover_scores"]["adoptable_report_count"], 1)
+        raw_text = out_path.read_text(encoding="utf-8")
+        self.assertEqual(hashlib.sha256(raw_text.encode("utf-8")).hexdigest(), receipt.sha256)
+
     def test_list_records_filters_by_session_id(self) -> None:
         self.store.record_turn(
             session_id="S-A",
