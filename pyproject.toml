@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factory-sop-rag"
+version = "0.1.0"
+description = "芯片封装工艺多轮对话检索与 ECN 权限失效核验服务（Python 3.11 纯标准库）"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+factory-sop-rag = "factory_sop_rag.cli:main"

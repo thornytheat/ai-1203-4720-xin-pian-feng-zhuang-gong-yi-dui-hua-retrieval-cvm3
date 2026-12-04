@@ -1,0 +1,60 @@
+{
+  "batch_id": "CLR-2026-Q4-CLEAN",
+  "records": [
+    {
+      "engineer_id": "ENG-WB-101",
+      "engineer_name": "周明远",
+      "role": "wb_shift_engineer",
+      "fab_line": "LINE-WB02",
+      "clearance_level": "L3_PROCESS_CONFIDENTIAL",
+      "allowed_stations": ["WB", "DA"],
+      "approved_by": "MGR-PKG-01",
+      "approved_at": "2026-11-10T08:00:00Z",
+      "version": 1
+    },
+    {
+      "engineer_id": "ENG-WB-102",
+      "engineer_name": "林晓峰",
+      "role": "wb_line_operator",
+      "fab_line": "LINE-WB02",
+      "clearance_level": "L2_LINE",
+      "allowed_stations": ["WB"],
+      "approved_by": "MGR-PKG-01",
+      "approved_at": "2026-11-12T08:30:00Z",
+      "version": 1
+    },
+    {
+      "engineer_id": "ENG-RF-201",
+      "engineer_name": "陈海涛",
+      "role": "reflow_process_owner",
+      "fab_line": "LINE-RF05",
+      "clearance_level": "L3_PROCESS_CONFIDENTIAL",
+      "allowed_stations": ["RF", "BGA"],
+      "approved_by": "MGR-PKG-02",
+      "approved_at": "2026-11-15T09:00:00Z",
+      "version": 1
+    },
+    {
+      "engineer_id": "ENG-MD-301",
+      "engineer_name": "许静雯",
+      "role": "molding_specialist",
+      "fab_line": "LINE-MD03",
+      "clearance_level": "L2_LINE",
+      "allowed_stations": ["MD"],
+      "approved_by": "MGR-PKG-02",
+      "approved_at": "2026-11-18T10:15:00Z",
+      "version": 1
+    },
+    {
+      "engineer_id": "ENG-VIP-901",
+      "engineer_name": "唐志强",
+      "role": "chief_packaging_engineer",
+      "fab_line": "LINE-WB02",
+      "clearance_level": "L4_CUSTOMER_RESTRICTED",
+      "allowed_stations": ["WB", "DA", "MD", "RF", "BGA", "FT"],
+      "approved_by": "DIR-FAB-01",
+      "approved_at": "2026-11-20T07:45:00Z",
+      "version": 1
+    }
+  ]
+}

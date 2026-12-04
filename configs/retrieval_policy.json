@@ -1,0 +1,19 @@
+{
+  "code_version": "0.1.0",
+  "fusion_mode": "rrf_quantile",
+  "rrf_k": 45,
+  "bm25_k1": 1.35,
+  "bm25_b": 0.72,
+  "channel_weights": {
+    "bm25": 0.40,
+    "tfidf_cosine": 0.35,
+    "entity_exact": 0.25
+  },
+  "ips_position_gamma": 0.65,
+  "ips_min_propensity": 0.12,
+  "top_k": 5,
+  "min_authorized_score": 0.08,
+  "conflict_resolution_policy": "least_privilege_latest_approval",
+  "cache_max_entries": 256,
+  "cache_ttl_seconds": 3600
+}

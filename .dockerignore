@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.git/
+.venv/
+venv/
+runtime_data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log

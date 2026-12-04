@@ -1,0 +1,60 @@
+{
+  "batch_id": "CLR-2026-Q4-DIRTY",
+  "records": [
+    {
+      "engineer_id": "ENG-WB-102",
+      "engineer_name": "林晓峰",
+      "role": "wb_line_operator",
+      "fab_line": "LINE-WB02",
+      "clearance_level": "L4_CUSTOMER_RESTRICTED",
+      "allowed_stations": ["WB", "DA", "RF"],
+      "approved_by": "SHIFT-LEAD-TMP",
+      "approved_at": "2026-11-21T02:10:00Z",
+      "version": 1
+    },
+    {
+      "engineer_id": "ENG-WB-102",
+      "engineer_name": "林晓峰",
+      "role": "wb_line_operator",
+      "fab_line": "LINE-WB02",
+      "clearance_level": "L2_LINE",
+      "allowed_stations": ["WB"],
+      "approved_by": "SEC-AUDIT-01",
+      "approved_at": "2026-11-21T02:15:00Z",
+      "version": 1
+    },
+    {
+      "engineer_id": "ENG-DA-401",
+      "engineer_name": "何佳宁",
+      "role": "da_engineer",
+      "fab_line": "LINE-DA01",
+      "clearance_level": "L3_PROCESS_CONFIDENTIAL",
+      "allowed_stations": ["DA", "WB"],
+      "approved_by": "MGR-PKG-03",
+      "approved_at": "2026-11-22T06:00:00Z",
+      "version": 1
+    },
+    {
+      "engineer_id": "ENG-DA-401",
+      "engineer_name": "何佳宁",
+      "role": "da_engineer",
+      "fab_line": "LINE-DA01",
+      "clearance_level": "L2_LINE",
+      "allowed_stations": ["DA"],
+      "approved_by": "MGR-PKG-03",
+      "approved_at": "2026-11-22T06:00:00Z",
+      "version": 1
+    }
+  ],
+  "stale_updates": [
+    {
+      "engineer_id": "ENG-WB-101",
+      "fab_line": "LINE-WB02",
+      "clearance_level": "L1_PUBLIC",
+      "allowed_stations": ["WB"],
+      "approved_by": "OLD-SYNC-JOB",
+      "approved_at": "2026-11-01T00:00:00Z",
+      "expected_version": 0
+    }
+  ]
+}

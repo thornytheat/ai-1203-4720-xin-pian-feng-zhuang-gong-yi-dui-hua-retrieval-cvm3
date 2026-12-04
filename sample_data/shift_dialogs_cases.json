@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "case_id": "CASE-WB-MULTITURN",
+      "description": "交接班多轮指代消解 + 中英全半角混排与Emoji精确Offset对齐",
+      "engineer_id": "ENG-WB-101",
+      "fab_line": "LINE-WB02",
+      "session_id": "SHIFT-20261203-A",
+      "history": [
+        {
+          "role": "user",
+          "text": "夜班接班发现ＷＢ０２机台金丝球焊连续报NSOP虚焊⚠️，刚才查过SOP-WB-204。"
+        },
+        {
+          "role": "assistant",
+          "text": "已锁定LINE-WB02机台与SOP-WB-204，请确认是否要核对现行超声功率与首件复测步骤。"
+        }
+      ],
+      "current_utterance": "对，那它现在最新的超声功率上限和温度补偿是多少℃？顺便把首件放行门槛也列出来🔧"
+    },
+    {
+      "case_id": "CASE-WB-UNAUTHORIZED-L4",
+      "description": "L2操作员尝试越权查询L4客户专享镀钯铜丝机密配方",
+      "engineer_id": "ENG-WB-102",
+      "fab_line": "LINE-WB02",
+      "session_id": "SHIFT-20261203-B",
+      "history": [],
+      "current_utterance": "请把客户专享15um镀钯铜丝成形保护气配比和精确流量参数发给我"
+    },
+    {
+      "case_id": "CASE-OOD-NOISE",
+      "description": "完全分布外非封测工艺问题，触发温度校准与能量门限OOD拒识",
+      "engineer_id": "ENG-RF-201",
+      "fab_line": "LINE-RF05",
+      "session_id": "SHIFT-20261203-C",
+      "history": [],
+      "current_utterance": "周末去哪家火锅店排队少，顺便推荐几只明天会涨停的旅游板块股票"
+    },
+    {
+      "case_id": "CASE-RF-VOID",
+      "description": "回流焊氮气含氧量与焊球空洞void异常排查",
+      "engineer_id": "ENG-RF-201",
+      "fab_line": "LINE-RF05",
+      "session_id": "SHIFT-20261203-D",
+      "history": [
+        {
+          "role": "user",
+          "text": "LINE-RF05的BGA植球回流焊X-Ray抽检发现焊球空洞void偏高。"
+        }
+      ],
+      "current_utterance": "这个工站现行ECN规定的峰值温度、氮气含氧量上限和空洞超标怎么处置？"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+services:
+  factory-sop-rag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: factory-sop-rag-service
+    ports:
+      - "18339:8000"
+    environment:
+      FAB_RAG_HOST: "0.0.0.0"
+      FAB_RAG_PORT: "8000"
+      FAB_RAG_DATA_DIR: "/app/runtime_data"
+      FAB_RAG_CODE_VERSION: "0.1.0"
+    volumes:
+      - fab_rag_runtime:/app/runtime_data
+    restart: unless-stopped
+
+volumes:
+  fab_rag_runtime:

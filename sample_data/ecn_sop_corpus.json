@@ -1,0 +1,243 @@
+{
+  "ecns": [
+    {
+      "ecn_id": "ECN-2026-0301",
+      "title": "金丝球焊初始超声窗基准发布",
+      "status": "ACTIVE",
+      "effective_at": "2026-09-01T00:00:00Z",
+      "affected_stations": ["WB"],
+      "supersedes_doc_refs": [],
+      "depends_on_ecn_ids": []
+    },
+    {
+      "ecn_id": "ECN-2026-0412",
+      "title": "WB02铜金混线超声功率上限收紧与虚焊复检规范",
+      "status": "ACTIVE",
+      "effective_at": "2026-11-18T00:00:00Z",
+      "affected_stations": ["WB"],
+      "supersedes_doc_refs": ["SOP-WB-204#R1"],
+      "depends_on_ecn_ids": ["ECN-2026-0301"]
+    },
+    {
+      "ecn_id": "ECN-2026-0419",
+      "title": "回流焊氮气含氧量上限与峰值温区窗修订",
+      "status": "ACTIVE",
+      "effective_at": "2026-11-20T00:00:00Z",
+      "affected_stations": ["RF", "BGA"],
+      "supersedes_doc_refs": ["SOP-RF-309#R2"],
+      "depends_on_ecn_ids": []
+    },
+    {
+      "ecn_id": "ECN-2026-0425",
+      "title": "低应力塑封料后固化阶段保温曲线调整",
+      "status": "ACTIVE",
+      "effective_at": "2026-11-22T00:00:00Z",
+      "affected_stations": ["MD"],
+      "supersedes_doc_refs": [],
+      "depends_on_ecn_ids": []
+    }
+  ],
+  "pending_ecns": [
+    {
+      "ecn_id": "ECN-2026-0501",
+      "title": "金丝键合防NSOP虚焊二焊点超声功率进一步下调至72mW",
+      "status": "ACTIVE",
+      "effective_at": "2026-12-01T00:00:00Z",
+      "affected_stations": ["WB"],
+      "supersedes_doc_refs": ["SOP-WB-204#R2"],
+      "depends_on_ecn_ids": ["ECN-2026-0412"],
+      "replacement_documents": [
+        {
+          "doc_id": "SOP-WB-204",
+          "rev": "R3",
+          "title": "金丝球焊超声功率与NSOP虚焊处置作业指导书（R3）",
+          "ecn_id": "ECN-2026-0501",
+          "status": "ACTIVE",
+          "station": "WB",
+          "fab_lines": ["LINE-WB02"],
+          "clearance_level": "L2_LINE",
+          "clauses": [
+            {
+              "clause_id": "SOP-WB-204#R3-C1",
+              "step_phase": "prepare_check",
+              "title": "劈刀寿命与焊盘等离子清洗前检",
+              "content": "WB02机台发生NSOP虚焊报警时，先核对劈刀打线次数不超过250K，检查等离子清洗后引线框架焊盘水滴角低于18度，并确认载台真空吸附压力稳定在-75kPa以内。",
+              "historical_rank": 4,
+              "exposure_count": 12
+            },
+            {
+              "clause_id": "SOP-WB-204#R3-C2",
+              "step_phase": "parameter_limit",
+              "title": "R3版超声功率上限与温控补偿窗",
+              "content": "依据ECN-2026-0501现行要求，WB02金丝球焊一焊点超声功率上限收紧至72mW，键合压力范围调整为28至34gf，载台预热温度设为185±2℃，严禁沿用旧版85mW或78mW设定。",
+              "historical_rank": 5,
+              "exposure_count": 8
+            },
+            {
+              "clause_id": "SOP-WB-204#R3-C3",
+              "step_phase": "retest_release",
+              "title": "首件推拉力与IMC覆盖率复测放行",
+              "content": "参数调整完成后连续抽检15颗芯片做金球推力测试与拉丝测试，单点推力不得低于32gf，无NSOP焊盘脱落且显微镜确认球径均匀后方可解除机台锁定放行生产。",
+              "historical_rank": 6,
+              "exposure_count": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dirty_cyclic_ecns": [
+    {
+      "ecn_id": "ECN-CYC-A",
+      "title": "循环引用测试ECN-A",
+      "status": "DRAFT",
+      "effective_at": "2026-12-02T00:00:00Z",
+      "affected_stations": ["WB"],
+      "supersedes_doc_refs": [],
+      "depends_on_ecn_ids": ["ECN-CYC-B"]
+    },
+    {
+      "ecn_id": "ECN-CYC-B",
+      "title": "循环引用测试ECN-B",
+      "status": "DRAFT",
+      "effective_at": "2026-12-02T00:00:00Z",
+      "affected_stations": ["WB"],
+      "supersedes_doc_refs": [],
+      "depends_on_ecn_ids": ["ECN-CYC-A"]
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "SOP-WB-204",
+      "rev": "R1",
+      "title": "金丝球焊超声功率作业指导书（R1旧版）",
+      "ecn_id": "ECN-2026-0301",
+      "status": "SUPERSEDED",
+      "station": "WB",
+      "fab_lines": ["LINE-WB02"],
+      "clearance_level": "L2_LINE",
+      "clauses": [
+        {
+          "clause_id": "SOP-WB-204#R1-C1",
+          "step_phase": "parameter_limit",
+          "title": "R1旧版超声功率窗口",
+          "content": "旧版R1允许WB02金丝球焊超声功率上限设为85mW，键合压力35gf，载台温度195℃（本条款已被ECN-2026-0412作废）。",
+          "historical_rank": 1,
+          "exposure_count": 320
+        }
+      ]
+    },
+    {
+      "doc_id": "SOP-WB-204",
+      "rev": "R2",
+      "title": "金丝球焊超声功率与NSOP虚焊处置作业指导书（R2）",
+      "ecn_id": "ECN-2026-0412",
+      "status": "ACTIVE",
+      "station": "WB",
+      "fab_lines": ["LINE-WB02"],
+      "clearance_level": "L2_LINE",
+      "clauses": [
+        {
+          "clause_id": "SOP-WB-204#R2-C1",
+          "step_phase": "prepare_check",
+          "title": "NSOP虚焊报警前检与劈刀核查",
+          "content": "当WB02机台连续触发NSOP虚焊报警时，先停机检查劈刀端面铝残渣与等离子清洗时效（超过4小时须返洗），核对焊盘表面无氧化斑点。",
+          "historical_rank": 2,
+          "exposure_count": 90
+        },
+        {
+          "clause_id": "SOP-WB-204#R2-C2",
+          "step_phase": "parameter_limit",
+          "title": "R2版超声功率上限与温度补偿规范",
+          "content": "依据ECN-2026-0412，WB02金丝球焊一焊点超声功率上限控制在78mW，键合压力设定30至36gf，载台预热温度维持188±3℃，防止铝焊盘弹坑与虚焊。",
+          "historical_rank": 3,
+          "exposure_count": 48
+        },
+        {
+          "clause_id": "SOP-WB-204#R2-C3",
+          "step_phase": "retest_release",
+          "title": "首件推拉力抽检与放行门槛",
+          "content": "调机后须做10颗芯片推力与拉力首件确认，平均球推力≥30gf且无焊盘起翘后，由值班工艺工程师签字放行WB02量产。",
+          "historical_rank": 5,
+          "exposure_count": 22
+        }
+      ]
+    },
+    {
+      "doc_id": "SOP-WB-901",
+      "rev": "R1",
+      "title": "客户专享高密超细间距铜丝键合机密工艺规范",
+      "ecn_id": "ECN-2026-0412",
+      "status": "ACTIVE",
+      "station": "WB",
+      "fab_lines": ["LINE-WB02"],
+      "clearance_level": "L4_CUSTOMER_RESTRICTED",
+      "clauses": [
+        {
+          "clause_id": "SOP-WB-901#R1-C1",
+          "step_phase": "parameter_limit",
+          "title": "客户专享镀钯铜丝防氧化成形气配方",
+          "content": "客户专享15um镀钯铜丝在WB02机台键合时，成形保护气配比为95%氮气加5%氢气，流量精确锁死在0.48L/min，仅限L4专享密级工程师查阅。",
+          "historical_rank": 1,
+          "exposure_count": 15
+        }
+      ]
+    },
+    {
+      "doc_id": "SOP-RF-309",
+      "rev": "R3",
+      "title": "BGA植球回流焊温区曲线与氮气含氧量控制规范",
+      "ecn_id": "ECN-2026-0419",
+      "status": "ACTIVE",
+      "station": "RF",
+      "fab_lines": ["LINE-RF05"],
+      "clearance_level": "L3_PROCESS_CONFIDENTIAL",
+      "clauses": [
+        {
+          "clause_id": "SOP-RF-309#R3-C1",
+          "step_phase": "prepare_check",
+          "title": "回流炉氧分析仪与助焊剂活性校验",
+          "content": "LINE-RF05回流焊炉开班前先校准氧分析仪零点，确保氮气含氧量低于600ppm，并检查BGA植球助焊剂黏度在规定窗口内，预防焊球空洞void率超标。",
+          "historical_rank": 2,
+          "exposure_count": 65
+        },
+        {
+          "clause_id": "SOP-RF-309#R3-C2",
+          "step_phase": "parameter_limit",
+          "title": "无铅焊球峰值温区与液相以上时间",
+          "content": "依据ECN-2026-0419，SAC305无铅BGA焊球回流峰值温度严格控制在243±4℃，217℃以上液相维持时间TAL限制在55至75秒，冷却斜率不大于3℃/s。",
+          "historical_rank": 4,
+          "exposure_count": 20
+        },
+        {
+          "clause_id": "SOP-RF-309#R3-C3",
+          "step_phase": "abnormal_action",
+          "title": "X-Ray焊球空洞率超标处置",
+          "content": "若X-Ray抽检发现单颗焊球气孔void面积占比超过15%，立即隔离当批基板，下调恒温区升温斜率并重新验证氮气幕密封状态。",
+          "historical_rank": 6,
+          "exposure_count": 10
+        }
+      ]
+    },
+    {
+      "doc_id": "SOP-MD-118",
+      "rev": "R2",
+      "title": "环氧模塑料塑封后固化防分层作业书",
+      "ecn_id": "ECN-2026-0425",
+      "status": "ACTIVE",
+      "station": "MD",
+      "fab_lines": ["LINE-MD03"],
+      "clearance_level": "L2_LINE",
+      "clauses": [
+        {
+          "clause_id": "SOP-MD-118#R2-C1",
+          "step_phase": "parameter_limit",
+          "title": "后固化两段阶梯升温防分层曲线",
+          "content": "依据ECN-2026-0425，LINE-MD03塑封EMC模塑料后固化改为先135℃保温2小时，再升温至175℃保温4小时，避免急升温诱发芯片与基板界面分层delamination。",
+          "historical_rank": 3,
+          "exposure_count": 34
+        }
+      ]
+    }
+  ]
+}
